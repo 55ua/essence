@@ -1,0 +1,592 @@
+{
+  "title": "ESSENCE",
+  "style": {
+    "accent": "#84c200",
+    "bg": "#141414"
+  },
+  "tabs": [
+    {
+      "name": "Ragebot",
+      "left": [
+        {
+          "title": "MAIN",
+          "elements": [
+            {
+              "type": "checkbox",
+              "text": "Master Switch",
+              "color": "rgb(168, 0, 0)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Aimbot",
+              "color": "rgb(158, 158, 158)"
+            },
+            {
+              "type": "select",
+              "text": "Target selection",
+              "color": "rgb(158, 158, 158)",
+              "options": [
+                "Lowest HP",
+                "Nearest",
+                "Crosshair",
+                "Smart"
+              ]
+            },
+            {
+              "type": "select",
+              "text": "Target hitbox (Priority)",
+              "color": "rgb(158, 158, 158)",
+              "options": [
+                "Head",
+                "Body",
+                "Legs",
+                "Arms",
+                "Feet (Test)",
+                "Hands (Test)"
+              ]
+            },
+            {
+              "type": "checkbox",
+              "text": "Silent aim",
+              "color": "rgb(179, 0, 0)"
+            },
+            {
+              "type": "select",
+              "text": "Multipoint",
+              "color": "rgb(135, 135, 135)",
+              "options": [
+                "Head",
+                "Body",
+                "Legs",
+                "Arms",
+                "Feet (Test)",
+                "Hands (Test)"
+              ]
+            },
+            {
+              "type": "slider",
+              "text": "Multipoint Scale",
+              "color": "rgb(135, 135, 135)",
+              "min": "5",
+              "max": "100"
+            },
+            {
+              "type": "checkbox",
+              "text": "Force Body Aim",
+              "color": "rgb(133, 133, 133)"
+            },
+            {
+              "type": "select",
+              "text": "Weapon selection",
+              "color": "rgb(145, 145, 145)",
+              "options": [
+                "Smart",
+                "SMG",
+                "AKM",
+                "Sniper",
+                "Pistol",
+                "Revolver",
+                "Shotgun"
+              ]
+            },
+            {
+              "type": "slider",
+              "text": "FOV",
+              "color": "rgb(145, 145, 145)",
+              "min": "1",
+              "max": "360"
+            }
+          ]
+        }
+      ],
+      "right": [
+        {
+          "title": "MISC",
+          "elements": [
+            {
+              "type": "checkbox",
+              "text": "Use resolver",
+              "color": "rgb(135, 135, 135)"
+            },
+            {
+              "type": "checkbox",
+              "text": "No spread",
+              "color": "rgb(173, 0, 0)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Resolver flip",
+              "color": "rgb(133, 133, 133)"
+            },
+            {
+              "type": "slider",
+              "text": "Shots to flip after",
+              "color": "rgb(133, 133, 133)",
+              "min": "1",
+              "max": "500"
+            },
+            {
+              "type": "checkbox",
+              "text": "Automatic scope",
+              "color": "rgb(133, 133, 133)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Force raw move",
+              "color": "rgb(163, 0, 0)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Override Revolver",
+              "color": "rgb(163, 0, 0)"
+            },
+            {
+              "type": "select",
+              "text": "Damage boost",
+              "color": "rgb(163, 0, 0)",
+              "options": [
+                "Packet",
+                "Tick exploit",
+                "Rapid",
+                "None"
+              ]
+            },
+            {
+              "type": "checkbox",
+              "text": "Autoshoot",
+              "color": "rgb(145, 145, 145)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Show current target",
+              "color": "rgb(145, 145, 145)"
+            },
+            {
+              "type": "select",
+              "text": "Target style",
+              "color": "rgb(145, 145, 145)",
+              "options": [
+                "Box",
+                "Highlight",
+                "Dot"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Legitbot",
+      "left": [
+        {
+          "title": "Main",
+          "elements": [
+            {
+              "type": "checkbox",
+              "text": "Aimbot",
+              "color": "rgb(145, 145, 145)"
+            },
+            {
+              "type": "select",
+              "text": "Mode",
+              "color": "rgb(145, 145, 145)",
+              "options": [
+                "Custom",
+                "Smart",
+                "FOV"
+              ]
+            },
+            {
+              "type": "slider",
+              "text": "X rotation speed",
+              "color": "rgb(145, 145, 145)",
+              "min": "1",
+              "max": "150"
+            },
+            {
+              "type": "select",
+              "text": "X rotation smooth",
+              "color": "rgb(145, 145, 145)",
+              "options": [
+                "Bilinear",
+                "Sigmoid",
+                "Interpolation",
+                "Vector",
+                "Smart"
+              ]
+            },
+            {
+              "type": "slider",
+              "text": "Y rotation speed",
+              "color": "rgb(145, 145, 145)",
+              "min": "1",
+              "max": "150"
+            },
+            {
+              "type": "select",
+              "text": "Y rotation smooth",
+              "color": "rgb(145, 145, 145)",
+              "options": [
+                "Bilinear",
+                "Sigmoid",
+                "Interpolation",
+                "Vector",
+                "Smart"
+              ]
+            },
+            {
+              "type": "slider",
+              "text": "FOV",
+              "color": "rgb(145, 145, 145)",
+              "min": "1",
+              "max": "180"
+            },
+            {
+              "type": "checkbox",
+              "text": "Prefer head aim",
+              "color": "rgb(145, 145, 145)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Autoshoot",
+              "color": "rgb(145, 145, 145)"
+            }
+          ]
+        }
+      ],
+      "right": [
+        {
+          "title": "Triggerbot",
+          "elements": [
+            {
+              "type": "checkbox",
+              "text": "Triggerbot",
+              "color": "rgb(145, 145, 145)"
+            },
+            {
+              "type": "select",
+              "text": "Triggerbot hitbox",
+              "color": "rgb(145, 145, 145)",
+              "options": [
+                "Head",
+                "Body",
+                "Arms",
+                "Legs",
+                "All"
+              ]
+            },
+            {
+              "type": "select",
+              "text": "Triggerbot hitbox 2",
+              "color": "rgb(145, 145, 145)",
+              "options": [
+                "Head",
+                "Chest",
+                "Arms",
+                "Legs"
+              ]
+            },
+            {
+              "type": "checkbox",
+              "text": "Hitbox 2 priority",
+              "color": "rgb(145, 145, 145)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Anti-aim",
+      "left": [
+        {
+          "title": "Anti-Aim",
+          "elements": [
+            {
+              "type": "select",
+              "text": "Mode",
+              "color": "rgb(145, 145, 145)",
+              "options": [
+                "Custom",
+                "Random",
+                "Jitter",
+                "Pattern (file required)"
+              ]
+            },
+            {
+              "type": "select",
+              "text": "Pitch",
+              "color": "rgb(145, 145, 145)",
+              "options": [
+                "Value",
+                "Jitter",
+                "Random"
+              ]
+            },
+            {
+              "type": "slider",
+              "text": "Pitch",
+              "color": "rgb(145, 145, 145)",
+              "min": "-180",
+              "max": "180"
+            },
+            {
+              "type": "slider",
+              "text": "Pitch 2",
+              "color": "rgb(145, 145, 145)",
+              "min": "-180",
+              "max": "180"
+            },
+            {
+              "type": "select",
+              "text": "Yaw",
+              "color": "rgb(145, 145, 145)",
+              "options": [
+                "Value",
+                "Jitter",
+                "Random"
+              ]
+            },
+            {
+              "type": "slider",
+              "text": "Yaw",
+              "color": "rgb(145, 145, 145)",
+              "min": "-180",
+              "max": "180"
+            },
+            {
+              "type": "slider",
+              "text": "Yaw 2",
+              "color": "rgb(145, 145, 145)",
+              "min": "-180",
+              "max": "180"
+            },
+            {
+              "type": "select",
+              "text": "Yaw move",
+              "color": "rgb(145, 145, 145)",
+              "options": [
+                "Value",
+                "Jitter",
+                "Random",
+                "Smart"
+              ]
+            },
+            {
+              "type": "slider",
+              "text": "Do when velocity is over",
+              "color": "rgb(145, 145, 145)",
+              "min": "1",
+              "max": "100"
+            }
+          ]
+        }
+      ],
+      "right": [
+        {
+          "title": "Misc",
+          "elements": [
+            {
+              "type": "checkbox",
+              "text": "Desync",
+              "color": "rgb(145, 145, 145)"
+            },
+            {
+              "type": "slider",
+              "text": "Desync angle left",
+              "color": "rgb(145, 145, 145)",
+              "min": "-180",
+              "max": "180"
+            },
+            {
+              "type": "slider",
+              "text": "Desync angle right",
+              "color": "rgb(145, 145, 145)",
+              "min": "-180",
+              "max": "180"
+            },
+            {
+              "type": "slider",
+              "text": "Desync angle back",
+              "color": "rgb(145, 145, 145)",
+              "min": "-180",
+              "max": "180"
+            },
+            {
+              "type": "checkbox",
+              "text": "Manual left",
+              "color": "rgb(145, 145, 145)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Manual right",
+              "color": "rgb(145, 145, 145)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Slow walk",
+              "color": "rgb(148, 148, 148)"
+            }
+          ]
+        },
+        {
+          "title": "Exploit",
+          "elements": [
+            {
+              "type": "checkbox",
+              "text": "Fakelag exploit",
+              "color": "rgb(145, 145, 145)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Tickbase manipulation",
+              "color": "rgb(168, 0, 0)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Tickfreeze exploit",
+              "color": "rgb(168, 0, 0)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Move freeze exploit",
+              "color": "rgb(148, 148, 148)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Miscellaneous",
+      "left": [
+        {
+          "title": "MAIN",
+          "elements": [
+            {
+              "type": "select",
+              "text": "Automatic weapon switch",
+              "color": "rgb(148, 148, 148)",
+              "options": [
+                "Sniper+SMG",
+                "Sniper+Revolver",
+                "SMG+AKM",
+                "Auto+Shotgun"
+              ]
+            },
+            {
+              "type": "select",
+              "text": "Log damage dealt",
+              "color": "rgb(148, 148, 148)",
+              "options": [
+                "Chat",
+                "Notification",
+                "None"
+              ]
+            },
+            {
+              "type": "select",
+              "text": "Tag spammer",
+              "color": "rgb(148, 148, 148)",
+              "options": [
+                "Chat",
+                "Tab",
+                "Tab+Chat",
+                "None"
+              ]
+            },
+            {
+              "type": "checkbox",
+              "text": "Anti-NaN",
+              "color": "rgb(109, 199, 0)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Block unsafe features",
+              "color": "rgb(109, 199, 0)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Reset to default",
+              "color": "rgb(168, 0, 0)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Bat bot",
+              "color": "rgb(153, 153, 153)"
+            }
+          ]
+        }
+      ],
+      "right": [
+        {
+          "title": "MOVEMENT",
+          "elements": [
+            {
+              "type": "checkbox",
+              "text": "Bunny hop",
+              "color": "rgb(153, 153, 153)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Z-Hop (test)",
+              "color": "rgb(153, 153, 153)"
+            },
+            {
+              "type": "checkbox",
+              "text": "Strafer (test)",
+              "color": "rgb(153, 153, 153)"
+            },
+            {
+              "type": "select",
+              "text": "Strafer mode",
+              "color": "rgb(153, 153, 153)",
+              "options": [
+                "Viewangles",
+                "Packet",
+                "Full"
+              ]
+            },
+            {
+              "type": "checkbox",
+              "text": "Pre-speed",
+              "color": "rgb(153, 153, 153)"
+            },
+            {
+              "type": "select",
+              "text": "Air duck (test)",
+              "color": "rgb(153, 153, 153)",
+              "options": [
+                "Animation",
+                "Viewangles",
+                "None"
+              ]
+            },
+            {
+              "type": "slider",
+              "text": "Air duck pitch",
+              "color": "rgb(153, 153, 153)",
+              "min": "-180",
+              "max": "180"
+            },
+            {
+              "type": "slider",
+              "text": "Air duck yaw",
+              "color": "rgb(153, 153, 153)",
+              "min": "-180",
+              "max": "180"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Config",
+      "left": [],
+      "right": []
+    },
+    {
+      "name": "Lua",
+      "left": [],
+      "right": []
+    }
+  ]
+}

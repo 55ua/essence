@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essence v7.1 - Final Export & Colors</title>
+    <style>
+        :root {
+            --accent: #84c200;
+            --bg-color: #141414;
+            --text-color: #e0e0e0;
+            --panel-bg: #222;
+            --border: #333;
+            --danger: #ff4444;
+        }
+
+        body {
+            margin: 0; padding: 0; background-color: #0d0d0d; color: var(--text-color);
+            font-family: 'Verdana', sans-serif; display: flex; height: 100vh; overflow: hidden;
+        }
+
+        /* --- ПАНЕЛЬ РЕДАКТОРА --- */
+        .builder-panel {
+            width: 350px; background-color: var(--panel-bg); border-right: 1px solid var(--border);
+            padding: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 20; overflow-y: auto;
+        }
+        body.preview-mode .builder-panel { display: none; }
+
+        h2 { margin: 0; color: #fff; font-size: 14px; border-bottom: 2px solid var(--accent); padding-bottom: 5px; text-transform: uppercase; }
+        h3 { margin: 5px 0 2px; color: #777; font-size: 10px; text-transform: uppercase; font-weight: 700; }
+        
+        .input-block { background: rgba(0,0,0,0.2); padding: 10px; border-radius: 3px; border: 1px solid #333; }
+        input, select {
+            width: 100%; padding: 7px; background: #111; border: 1px solid #444;
+            color: #eee; border-radius: 2px; box-sizing: border-box; outline: none; font-size: 11px; margin-bottom: 5px;
+        }
+        .btn-row { display: flex; gap: 4px; margin-top: 2px; }
+        button.btn {
+            flex: 1; padding: 8px; cursor: pointer; background: #2a2a2a; color: #eee;
+            border: 1px solid #444; border-radius: 2px; font-size: 10px; font-weight: bold; transition: 0.2s;
+        }
+        button.btn:hover { background: #333; border-color: var(--accent); }
+        button.btn-green { border-color: #4a6a00; color: var(--accent); }
+
+        /* --- МЕНЮ (GAMESENSE STYLE) --- */
+        .preview-area { flex-grow: 1; background: #080808; position: relative; display: flex; align-items: center; justify-content: center; }
+
+        #cheat-menu {
+            width: 730px; height: 530px; background-color: var(--bg-color);
+            background-image: linear-gradient(rgba(0, 0, 0, 0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, 0.15) 1px, transparent 1px);
+            background-size: 3px 3px;
+            border: 1px solid #000; outline: 1px solid var(--border); border-top: 3px solid var(--accent);
+            display: flex; font-size: 11px; user-select: none; position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,1);
+        }
+
+        .menu-sidebar { width: 165px; background: #0f0f0f; border-right: 1px solid #000; display: flex; flex-direction: column; padding-top: 15px; }
+        .menu-title { text-align: center; font-weight: bold; margin-bottom: 25px; color: var(--accent); font-size: 16px; letter-spacing: 1px; }
+        
+        .tab-btn {
+            background: none; border: none; color: #555; padding: 12px 18px; text-align: left;
+            cursor: pointer; font-size: 11px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;
+        }
+        .tab-btn.active { color: #eee; background: rgba(255,255,255,0.02); border-left: 2px solid var(--accent); }
+        .tab-delete { color: #333; font-size: 14px; opacity: 0; }
+        .tab-btn:hover .tab-delete { opacity: 1; }
+
+        .menu-content { flex-grow: 1; padding: 22px; display: none; gap: 20px; overflow-y: auto; }
+        .menu-content.active { display: flex; }
+        .column { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+
+        /* --- ГРУППБОКСЫ --- */
+        .groupbox { border: 1px solid #000; outline: 1px solid #333; background: rgba(20,20,20,0.3); padding: 18px 12px 12px; position: relative; }
+        .groupbox.selected { outline-color: var(--accent); }
+        .group-title { position: absolute; top: -8px; left: 10px; background: var(--bg-color); padding: 0 5px; color: #eee; font-weight: bold; font-size: 10px; text-transform: uppercase; }
+        .group-close { position: absolute; top: 2px; right: 5px; color: #444; cursor: pointer; }
+
+        /* --- ЭЛЕМЕНТЫ --- */
+        .c-item { margin-bottom: 12px; }
+        .item-row { display: flex; align-items: center; justify-content: space-between; }
+        .item-label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+        .checkmark { width: 10px; height: 10px; background: #1a1a1a; border: 1px solid #3d3d3d; border-radius: 1px; }
+        input[type="checkbox"]:checked + .checkmark { background: var(--accent); border-color: var(--accent); }
+
+        .keybind-btn { min-width: 32px; height: 14px; background: #151515; border: 1px solid #252525; font-size: 9px; color: #555; text-align: center; line-height: 12px; cursor: pointer; }
+        .c-slider { -webkit-appearance: none; width: 100%; height: 5px; background: #111; border: 1px solid #252525; outline: none; margin-top: 5px; }
+        .c-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 8px; height: 8px; background: var(--accent); border-radius: 1px; cursor: pointer; }
+        .c-select { width: 100%; background: #151515; color: #888; border: 1px solid #252525; font-size: 10px; padding: 3px; margin-top: 4px; outline: none; }
+
+        #exit-preview { position: fixed; top: 0; left: 0; right: 0; height: 40px; background: var(--accent); color: #000; border: none; font-weight: bold; display: none; z-index: 10000; cursor: pointer; }
+        .del-el { color: #444; cursor: pointer; margin-left: 8px; font-size: 12px; }
+        .drag-handle { position: absolute; top: 0; left: 0; right: 0; height: 35px; cursor: grab; z-index: 5; }
+        body.preview-mode .tab-delete, body.preview-mode .group-close, body.preview-mode .del-el { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <button id="exit-preview" onclick="togglePreview()">🛑 PREVIEW MODE - CLICK TO EXIT</button>
+
+    <div class="builder-panel">
+        <h2>Essence Builder v7.1</h2>
+        <button class="btn btn-green" onclick="togglePreview()">👀 FINAL CHECK</button>
+
+        <div class="input-block">
+            <h3>🎨 1. Global Styles</h3>
+            <div class="btn-row">
+                <div style="flex:1">
+                    <h3 style="font-size:8px">Accent</h3>
+                    <input type="color" id="accentPicker" value="#84c200" oninput="updateGlobalStyles()">
+                </div>
+                <div style="flex:1">
+                    <h3 style="font-size:8px">Background</h3>
+                    <input type="color" id="bgPicker" value="#141414" oninput="updateGlobalStyles()">
+                </div>
+            </div>
+            <input type="text" id="menuTitleInput" placeholder="Menu Title" oninput="document.querySelector('.menu-title').innerText = this.value">
+        </div>
+
+        <div class="input-block">
+            <h3>📂 2. Tabs</h3>
+            <input type="text" id="tabName" placeholder="Tab Name">
+            <button class="btn btn-green" onclick="addTab()">+ Create Tab</button>
+        </div>
+
+        <div class="input-block">
+            <h3>📦 3. Groups</h3>
+            <input type="text" id="groupName" placeholder="Group Name">
+            <div class="btn-row">
+                <button class="btn" onclick="addGroup('left')">Left</button>
+                <button class="btn" onclick="addGroup('right')">Right</button>
+            </div>
+        </div>
+
+        <div class="input-block">
+            <h3>🧩 4. Element</h3>
+            <input type="text" id="elName" placeholder="Name">
+            <input type="color" id="elColor" value="#cccccc">
+            <div class="btn-row">
+                <input type="number" id="slMin" value="0" style="width:50%">
+                <input type="number" id="slMax" value="100" style="width:50%">
+            </div>
+            <input type="text" id="elOptions" placeholder="Options (opt1, opt2)">
+            <div class="btn-row">
+                <button class="btn" onclick="addEl('checkbox')">Check</button>
+                <button class="btn" onclick="addEl('slider')">Slider</button>
+                <button class="btn" onclick="addEl('select')">Drop</button>
+            </div>
+        </div>
+
+        <div style="margin-top:auto; display:flex; gap:5px;">
+            <button class="btn btn-green" onclick="exportConfig()"⬇️ EXPORT JSON</button>
+            <button class="btn" onclick="document.getElementById('fileInput').click()">⬆️ IMPORT</button>
+            <input type="file" id="fileInput" accept=".json" style="display:none;" onchange="importConfig(this)">
+        </div>
+    </div>
+
+    <div class="preview-area">
+        <div id="cheat-menu">
+            <div class="drag-handle"></div>
+            <div class="menu-sidebar" id="menu-tabs">
+                <div class="menu-title">ESSENCE</div>
+            </div>
+            <div id="tab-containers" style="flex-grow: 1; display: flex;"></div>
+        </div>
+    </div>
+
+    <script>
+        let tabCount = 0, groupCount = 0;
+        let activeTabId = null, selectedGroupId = null;
+
+        function updateGlobalStyles() {
+            document.documentElement.style.setProperty('--accent', document.getElementById('accentPicker').value);
+            document.documentElement.style.setProperty('--bg-color', document.getElementById('bgPicker').value);
+        }
+
+        function togglePreview() {
+            const isPreview = document.body.classList.toggle('preview-mode');
+            document.getElementById('exit-preview').style.display = isPreview ? 'block' : 'none';
+        }
+
+        function addTab(name = null) {
+            const tName = name || document.getElementById('tabName').value;
+            if(!tName) return;
+            tabCount++;
+            const tid = `tab-${tabCount}`;
+            const btn = document.createElement('div');
+            btn.className = 'tab-btn';
+            btn.id = `btn-${tid}`;
+            btn.innerHTML = `<span>${tName}</span><span class="tab-delete" onclick="this.parentElement.remove(); document.getElementById('${tid}').remove(); event.stopPropagation();">×</span>`;
+            btn.onclick = () => switchTab(tid);
+            document.getElementById('menu-tabs').appendChild(btn);
+
+            const content = document.createElement('div');
+            content.className = 'menu-content';
+            content.id = tid;
+            content.innerHTML = `<div class="column left"></div><div class="column right"></div>`;
+            document.getElementById('tab-containers').appendChild(content);
+            switchTab(tid);
+            return tid;
+        }
+
+        function switchTab(tid) {
+            activeTabId = tid;
+            document.querySelectorAll('.tab-btn, .menu-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(`btn-${tid}`).classList.add('active');
+            document.getElementById(tid).classList.add('active');
+        }
+
+        function addGroup(side, title = null) {
+            if(!activeTabId) return;
+            const gTitle = title || document.getElementById('groupName').value || "Group";
+            groupCount++;
+            const gid = `group-${groupCount}`;
+            const gbox = document.createElement('div');
+            gbox.className = 'groupbox';
+            gbox.id = gid;
+            gbox.innerHTML = `<div class="group-title">${gTitle}</div><div class="group-close" onclick="this.parentElement.remove()">×</div><div class="group-elements"></div>`;
+            gbox.onclick = (e) => { e.stopPropagation(); selectGroup(gid); };
+            document.getElementById(activeTabId).querySelector(`.${side}`).appendChild(gbox);
+            selectGroup(gid);
+            return gid;
+        }
+
+        function selectGroup(gid) {
+            selectedGroupId = gid;
+            document.querySelectorAll('.groupbox').forEach(g => g.classList.remove('selected'));
+            document.getElementById(gid).classList.add('selected');
+        }
+
+        function addEl(type, loaded = null) {
+            if(!selectedGroupId) return;
+            const container = document.getElementById(selectedGroupId).querySelector('.group-elements');
+            const name = loaded ? loaded.text : document.getElementById('elName').value;
+            const color = loaded ? loaded.color : document.getElementById('elColor').value;
+            const options = loaded ? loaded.options : document.getElementById('elOptions').value.split(',').map(o=>o.trim()).filter(o=>o);
+            
+            const item = document.createElement('div');
+            item.className = 'c-item';
+            item.dataset.type = type;
+            item.dataset.color = color;
+            item.dataset.text = name;
+
+            let html = `<div class="item-row">`;
+            if(type === 'checkbox') {
+                html += `<label class="item-label"><input type="checkbox" style="display:none"><span class="checkmark"></span><span style="color:${color}">${name}</span></label>
+                         <div style="display:flex; align-items:center;"><div class="keybind-btn">None</div><span class="del-el" onclick="this.closest('.c-item').remove()">×</span></div>`;
+            } else if(type === 'slider') {
+                item.dataset.min = loaded ? loaded.min : document.getElementById('slMin').value;
+                item.dataset.max = loaded ? loaded.max : document.getElementById('slMax').value;
+                html += `<div style="width:100%"><div class="item-row"><span style="color:${color}">${name}</span><span style="font-size:9px; color:#666">${item.dataset.min}</span></div>
+                         <input type="range" class="c-slider" min="${item.dataset.min}" max="${item.dataset.max}" value="${item.dataset.min}" oninput="this.previousElementSibling.lastElementChild.innerText=this.value"></div>
+                         <span class="del-el" onclick="this.closest('.c-item').remove()">×</span>`;
+            } else if(type === 'select') {
+                item.dataset.options = JSON.stringify(options);
+                html += `<div style="width:100%"><span style="color:${color}">${name}</span><select class="c-select">${options.map(o=>`<option>${o}</option>`).join('')}</select></div>
+                         <span class="del-el" onclick="this.closest('.c-item').remove()">×</span>`;
+            }
+            html += `</div>`;
+            item.innerHTML = html;
+            container.appendChild(item);
+        }
+
+        function exportConfig() {
+            const config = {
+                title: document.querySelector('.menu-title').innerText,
+                style: { accent: document.getElementById('accentPicker').value, bg: document.getElementById('bgPicker').value },
+                tabs: []
+            };
+            document.querySelectorAll('.menu-content').forEach(tab => {
+                const tObj = { name: document.getElementById(`btn-${tab.id}`).querySelector('span').innerText, left: [], right: [] };
+                ['left', 'right'].forEach(side => {
+                    tab.querySelector(`.${side}`).querySelectorAll('.groupbox').forEach(g => {
+                        const gObj = { title: g.querySelector('.group-title').innerText, elements: [] };
+                        g.querySelectorAll('.c-item').forEach(el => {
+                            let elData = { type: el.dataset.type, text: el.dataset.text, color: el.dataset.color };
+                            if(el.dataset.type === 'slider') { elData.min = el.dataset.min; elData.max = el.dataset.max; }
+                            if(el.dataset.type === 'select') { elData.options = JSON.parse(el.dataset.options); }
+                            gObj.elements.push(elData);
+                        });
+                        tObj[side].push(gObj);
+                    });
+                });
+                config.tabs.push(tObj);
+            });
+            
+            const blob = new Blob([JSON.stringify(config, null, 2)], {type : 'application/json'});
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'essence_config.json';
+            a.click();
+        }
+
+        function importConfig(input) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const data = JSON.parse(e.target.result);
+                document.getElementById('menu-tabs').innerHTML = '<div class="menu-title">ESSENCE</div>';
+                document.getElementById('tab-containers').innerHTML = '';
+                document.getElementById('accentPicker').value = data.style.accent;
+                document.getElementById('bgPicker').value = data.style.bg;
+                updateGlobalStyles();
+                data.tabs.forEach(t => {
+                    const tid = addTab(t.name);
+                    ['left', 'right'].forEach(side => {
+                        if(t[side]) t[side].forEach(g => {
+                            const gid = addGroup(side, g.title);
+                            if(g.elements) g.elements.forEach(el => addEl(el.type, el));
+                        });
+                    });
+                });
+            };
+            reader.readAsText(input.files[0]);
+        }
+    </script>
+</body>
+</html>
